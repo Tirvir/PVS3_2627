@@ -6,7 +6,7 @@ public class StringQueue {
     void enqueue(String toAdd){
         QueueLink link = new QueueLink();
         link.data=toAdd;
-        if (first.data.isBlank()){
+        if (first == null){
             first = link;
             last = link;
         } else {
@@ -22,10 +22,30 @@ public class StringQueue {
         String toReturn = first.data;
         first = first.next;
         return toReturn;
-
         }
     }
-
+    String peek(){
+        if (first == null){
+            return null;
+        }
+        return first.data;
+    }
+    boolean isEmpty(){
+        return first==null;
+    }
+    int getSize(){
+        int sizeCounter = 1;
+        QueueLink currentLink = new QueueLink();
+        currentLink=first;
+        if (isEmpty()){
+            return 0;
+        }
+        while(currentLink.next!=null){
+            sizeCounter++;
+          currentLink=currentLink.next;
+        }
+        return sizeCounter;
+    }
 }
 class QueueLink{
     String data;
