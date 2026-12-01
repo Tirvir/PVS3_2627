@@ -13,9 +13,9 @@ public class QueuePractise {
 
     while(roulette.getSize()>1){
         String onTurn = roulette.dequeue();
-        if (Math.random()>0.16){
+        if (Math.random()>((double) 1/6)){
             roulette.enqueue(onTurn);
         }
     }
-    }
+  }
 }
